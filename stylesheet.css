@@ -637,12 +637,19 @@ a:focus-visible {
 
 .team-card {
     background-color: var(--paper);
-    padding: 28px 24px;
-    border-top: 4px solid var(--ink);
 }
 
-.team-card:nth-child(2) {
-    border-top-color: var(--red);
+.team-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
+    background-color: #e5e5e5;
+}
+
+.team-info {
+    padding: 22px 24px 28px;
 }
 
 .team-card h3 {
