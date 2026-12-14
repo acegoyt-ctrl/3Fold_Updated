@@ -5,7 +5,7 @@
     --paper: #ffffff;
     --mist: #f5f5f5;
     --muted: #555555;
-    --red: #c91d2a;
+    --red: #e63946;
 }
 
 * {
@@ -81,7 +81,6 @@ a:focus-visible {
     align-items: center;
     gap: 40px;
     padding: 60px 9%;
-    background-color: var(--paper);
 }
 
 .hero-label {
@@ -93,7 +92,6 @@ a:focus-visible {
 }
 
 .hero h1 {
-    color: var(--ink);
     font-size: clamp(44px, 6.5vw, 100px);
     font-weight: 900;
     line-height: 1.05;
@@ -109,9 +107,9 @@ a:focus-visible {
     margin-bottom: 35px;
 }
 
-.hero-button {
+.hero-button,
+.text-button {
     display: inline-block;
-    padding: 18px 35px;
     background-color: var(--ink);
     color: #ffffff;
     font-size: 13px;
@@ -121,24 +119,28 @@ a:focus-visible {
     transition: background-color 0.3s;
 }
 
-.hero-button:hover {
+.hero-button {
+    padding: 18px 35px;
+}
+
+.text-button {
+    margin-top: 10px;
+    padding: 16px 32px;
+}
+
+.hero-button:hover,
+.text-button:hover {
     background-color: var(--red);
 }
 
-/* hero quotes: stacked in one grid cell so the layout never jumps,
-   and faded with the same timing as the photos */
+/* hero quotes: stacked in one grid cell so the layout never jumps */
 .hero-slides {
     display: grid;
 }
 
 .hero-slide {
     grid-area: 1 / 1;
-    opacity: 0;
-    animation: heroFade 12s infinite both;
 }
-
-.hero-slide:nth-child(2) { animation-delay: 4s; }
-.hero-slide:nth-child(3) { animation-delay: 8s; }
 
 .hero-image {
     --model-scale: 1; /* make the model bigger or smaller: 1 = original size */
@@ -156,11 +158,19 @@ a:focus-visible {
     height: 100%;
     object-fit: contain;
     transform: scale(var(--model-scale));
+}
+
+/* photos and quotes share the same fade loop so they change together */
+.hero-slide,
+.hero-image img {
     opacity: 0;
     animation: heroFade 12s infinite both;
 }
 
+.hero-slide:nth-child(2),
 .hero-image img:nth-child(2) { animation-delay: 4s; }
+
+.hero-slide:nth-child(3),
 .hero-image img:nth-child(3) { animation-delay: 8s; }
 
 @keyframes heroFade {
@@ -189,7 +199,6 @@ a:focus-visible {
     font-size: clamp(44px, 6vw, 65px);
     font-weight: 900;
     margin: 15px 0 5px;
-    color: var(--ink);
 }
 
 .shop-subtitle {
@@ -228,7 +237,6 @@ a:focus-visible {
 
 .product-card h3 {
     font-size: 16px;
-    color: var(--ink);
     margin: 10px 15px 0;
 }
 
@@ -236,7 +244,6 @@ a:focus-visible {
     font-size: 16px;
     font-weight: bold;
     letter-spacing: 1px;
-    color: var(--ink);
     margin: auto 0 18px;
     padding-top: 10px;
 }
@@ -346,87 +353,6 @@ a:focus-visible {
     color: #888888;
 }
 
-/* ---------- MOBILE ---------- */
-
-@media (max-width: 800px) {
-    .navbar {
-        flex-direction: column;
-        gap: 12px;
-        padding: 12px 6%;
-    }
-
-    .nav-links {
-        gap: 18px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    html {
-        scroll-padding-top: 120px;
-    }
-
-    .hero {
-        grid-template-columns: 1fr;
-        min-height: auto;
-        padding: 50px 6%;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .shop-section {
-        padding: 70px 6%;
-    }
-
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-    }
-
-    .product-card img {
-        height: 240px;
-    }
-
-    .product-card h3 {
-        font-size: 14px;
-    }
-
-    .order-button {
-        padding: 10px 14px;
-        font-size: 11px;
-        letter-spacing: 1px;
-    }
-
-    .footer {
-        grid-template-columns: 1fr;
-        padding: 50px 6% 24px;
-    }
-}
-
-@media (max-width: 420px) {
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .product-card img {
-        height: 340px;
-    }
-}
-
-/* respect people who turn off motion */
-@media (prefers-reduced-motion: reduce) {
-    .hero-image img,
-    .hero-slide { animation: none !important; }
-    .hero-image img:first-child,
-    .hero-slide:first-child { opacity: 1; }
-
-    * {
-        transition: none !important;
-        scroll-behavior: auto !important;
-    }
-}
-
 /* ---------- SHARED PAGE PIECES ---------- */
 
 .nav-links a[aria-current="page"] {
@@ -435,7 +361,6 @@ a:focus-visible {
 
 .page-header {
     padding: 70px 9% 40px;
-    background-color: var(--paper);
 }
 
 .page-header h1 {
@@ -444,7 +369,6 @@ a:focus-visible {
     letter-spacing: -2px;
     line-height: 1.05;
     margin: 0 0 14px;
-    color: var(--ink);
 }
 
 .page-header p {
@@ -469,7 +393,6 @@ a:focus-visible {
     font-weight: 900;
     letter-spacing: -1px;
     margin: 0 0 24px;
-    color: var(--ink);
 }
 
 .content-section p {
@@ -478,23 +401,6 @@ a:focus-visible {
     font-size: 16px;
     line-height: 1.7;
     margin: 0 0 18px;
-}
-
-.text-button {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 16px 32px;
-    background-color: var(--ink);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    text-decoration: none;
-    transition: background-color 0.3s;
-}
-
-.text-button:hover {
-    background-color: var(--red);
 }
 
 /* ---------- SIZE CHART PAGE ---------- */
@@ -516,7 +422,6 @@ a:focus-visible {
     font-size: 22px;
     font-weight: 900;
     margin: 0 0 18px;
-    color: var(--ink);
 }
 
 .size-guide ol {
@@ -554,7 +459,6 @@ a:focus-visible {
     min-width: 460px;
     border-collapse: collapse;
     background-color: var(--paper);
-    color: var(--ink);
     text-align: center;
 }
 
@@ -611,21 +515,6 @@ a:focus-visible {
     color: var(--red);
 }
 
-@media (max-width: 800px) {
-    .page-header {
-        padding: 50px 6% 30px;
-    }
-
-    .size-section {
-        padding: 40px 6% 70px;
-    }
-
-    .size-layout {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-}
-
 /* ---------- ABOUT PAGE ---------- */
 
 .team-grid {
@@ -633,10 +522,6 @@ a:focus-visible {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 24px;
     margin-top: 10px;
-}
-
-.team-card {
-    background-color: var(--paper);
 }
 
 .team-photo {
@@ -655,7 +540,6 @@ a:focus-visible {
 .team-card h3 {
     margin: 0 0 6px;
     font-size: 20px;
-    color: var(--ink);
 }
 
 .team-card .role {
@@ -679,7 +563,6 @@ a:focus-visible {
 }
 
 .collection-item {
-    background-color: var(--mist);
     text-align: center;
     padding-bottom: 20px;
 }
@@ -695,7 +578,6 @@ a:focus-visible {
     margin: 6px 0 0;
     font-size: 16px;
     letter-spacing: 1px;
-    color: var(--ink);
 }
 
 /* ---------- CONTACT PAGE ---------- */
@@ -753,7 +635,6 @@ a:focus-visible {
 }
 
 .faq details {
-    background-color: var(--paper);
     border-bottom: 1px solid #d5d5d5;
 }
 
@@ -762,7 +643,6 @@ a:focus-visible {
     padding: 20px 8px;
     font-size: 16px;
     font-weight: bold;
-    color: var(--ink);
     list-style: none;
     display: flex;
     justify-content: space-between;
@@ -795,8 +675,100 @@ a:focus-visible {
     max-width: none;
 }
 
+/* ---------- MOBILE ---------- */
+
 @media (max-width: 800px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 6%;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .shop-section {
+        padding: 70px 6%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .product-card img {
+        height: 240px;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+    }
+
+    .order-button {
+        padding: 10px 14px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .footer {
+        grid-template-columns: 1fr;
+        padding: 50px 6% 24px;
+    }
+
+    .page-header {
+        padding: 50px 6% 30px;
+    }
+
+    .size-section {
+        padding: 40px 6% 70px;
+    }
+
+    .size-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
     .content-section {
         padding: 50px 6%;
+    }
+}
+
+@media (max-width: 420px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .product-card img {
+        height: 340px;
+    }
+}
+
+/* respect people who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+    .hero-image img,
+    .hero-slide { animation: none !important; }
+    .hero-image img:first-child,
+    .hero-slide:first-child { opacity: 1; }
+
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
